@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Для тебя</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+    body{min-height:100svh;overscroll-behavior:none}
+    #flower{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:cover;object-position:center center}
+  </style>
+</head>
+<body>
+  <video id="flower" autoplay muted playsinline loop preload="auto" disablepictureinpicture>
+    <source src="./flower_animation.mp4" type="video/mp4">
+  </video>
+  <script>
+    (()=>{
+      const video=document.getElementById('flower');
+      const tryPlay=()=>{const p=video.play();if(p&&p.catch)p.catch(()=>{});};
+      video.addEventListener('canplay',tryPlay,{once:true});
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryPlay();});
+      try{
+        const tg=window.Telegram?.WebApp;
+        if(tg){tg.ready();tg.expand();tg.setBackgroundColor('#000000');tg.setHeaderColor('#000000');}
+      }catch(e){}
+      tryPlay();
+    })();
+  </script>
+</body>
+</html>
